@@ -18,6 +18,8 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; background: var(--bg); scrollbar-width: none; }
+.home-page { scroll-snap-type: y mandatory; }
+.home-page #main > section { scroll-snap-align: start; scroll-snap-stop: always; }
 html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }
 body {
   margin: 0;
