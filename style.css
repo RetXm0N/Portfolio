@@ -196,10 +196,20 @@ body.tuk-project-page .project-header { padding-inline: var(--tuk-gutter); backg
 .tuk-project-page .tuk-skill-cell:nth-child(7) { background-position: 9.5900% 65.0901%; }
 .tuk-project-page .tuk-skill-cell:nth-child(8) { background-position: 12.5490% 74.4369%; }
 .tuk-installation-videos {
+  --caption-space: calc(1.2rem + 10px);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--photo-gap);
-  width: min(100%, calc(var(--photo-height) * 32 / 9 + var(--photo-gap)));
+  width: min(100%, calc((var(--photo-height) - var(--caption-space)) * 32 / 9 + var(--photo-gap)));
+}
+.tuk-installation-item { margin: 0; min-width: 0; }
+.tuk-installation-item figcaption {
+  margin-top: 10px;
+  color: var(--about-text);
+  font-family: var(--about-font);
+  font-size: 0.85rem;
+  line-height: 1.2rem;
+  text-align: center;
 }
 .tuk-installation-videos video {
   display: block;
@@ -215,23 +225,38 @@ body.tuk-project-page .project-header { padding-inline: var(--tuk-gutter); backg
 .tuk-installation-player.is-expanded { position: fixed; inset: 0; z-index: 1; }
 .tuk-installation-player:is(:fullscreen, .is-expanded) video { width: 100%; height: 100%; }
 .tuk-installation-player video[controlslist~="nofullscreen"]::-webkit-media-controls-fullscreen-button { display: none; }
-.tuk-installation-player button {
+.tuk-video-toggle {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  padding: 6px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  border-radius: 6px;
-  background: rgba(0, 0, 0, 0.75);
-  color: white;
-  font-size: 0.85rem;
+  inset: 0 0 min(60px, 36%);
+  padding: 0;
+  border: 0;
+  background: transparent;
   cursor: pointer;
 }
+.tuk-video-toggle:focus-visible { outline: 1px solid white; outline-offset: -3px; }
+.tuk-fullscreen-toggle {
+  position: absolute;
+  bottom: 60px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  padding: 7px;
+  border: 0;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.55);
+  color: white;
+  cursor: pointer;
+}
+.tuk-fullscreen-toggle:hover, .tuk-fullscreen-toggle:focus-visible { background: rgba(0, 0, 0, 0.82); }
+.tuk-fullscreen-toggle svg { display: block; width: 100%; height: 100%; }
+.tuk-fullscreen-exit,
+.tuk-installation-player:is(:fullscreen, .is-expanded) .tuk-fullscreen-enter { display: none; }
+.tuk-installation-player:is(:fullscreen, .is-expanded) .tuk-fullscreen-exit { display: inline; }
 
 @media (max-width: 620px) {
   .tuk-installation-videos {
     grid-template-columns: minmax(0, 1fr);
-    width: min(100%, calc((var(--photo-height) - var(--photo-gap)) * 8 / 9));
+    width: min(100%, calc((var(--photo-height) - var(--photo-gap) - 2 * var(--caption-space)) * 8 / 9));
   }
 }
 .tuk-project-page .tuk-closing-screen { display: grid; grid-template-rows: minmax(0, 1fr) auto; }

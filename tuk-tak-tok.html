@@ -60,18 +60,36 @@
     </section>
     <section class="tuk-screen tuk-photo-screen" id="installation" aria-label="툭탁톡 설치 영상">
       <div class="tuk-installation-videos">
-        <div class="tuk-installation-player">
-          <video width="1920" height="1080" controls muted playsinline preload="none" poster="Video/tuk-installation-play-poster.webp" aria-label="설치 플레이 하이라이트">
-            <source src="Video/tuk-installation-play.mp4" type="video/mp4" />
-          </video>
-          <button type="button" hidden>전체화면</button>
-        </div>
-        <div class="tuk-installation-player">
-          <video width="1920" height="1080" controls muted playsinline preload="none" poster="Video/tuk-highlight-poster.webp" aria-label="전시 하이라이트">
-            <source src="Video/Highlight.mp4?v=silent" type="video/mp4" />
-          </video>
-          <button type="button" hidden>전체화면</button>
-        </div>
+        <figure class="tuk-installation-item">
+          <div class="tuk-installation-player">
+            <video width="1920" height="1080" controls muted playsinline preload="none" poster="Video/tuk-installation-play-poster.webp" aria-labelledby="installation-play-caption">
+              <source src="Video/tuk-installation-play.mp4" type="video/mp4" />
+            </video>
+            <button class="tuk-video-toggle" type="button" hidden></button>
+            <button class="tuk-fullscreen-toggle" type="button" hidden>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path class="tuk-fullscreen-enter" d="M14 5h5v5m0-5-6 6M10 19H5v-5m0 5 6-6" />
+                <path class="tuk-fullscreen-exit" d="m19 5-6 6m5 0h-5V6m-8 13 6-6m-5 0h5v5" />
+              </svg>
+            </button>
+          </div>
+          <figcaption id="installation-play-caption">설치된 작품</figcaption>
+        </figure>
+        <figure class="tuk-installation-item">
+          <div class="tuk-installation-player">
+            <video width="1920" height="1080" controls muted playsinline preload="none" poster="Video/tuk-highlight-poster.webp" aria-labelledby="installation-highlight-caption">
+              <source src="Video/Highlight.mp4?v=silent" type="video/mp4" />
+            </video>
+            <button class="tuk-video-toggle" type="button" hidden></button>
+            <button class="tuk-fullscreen-toggle" type="button" hidden>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path class="tuk-fullscreen-enter" d="M14 5h5v5m0-5-6 6M10 19H5v-5m0 5 6-6" />
+                <path class="tuk-fullscreen-exit" d="m19 5-6 6m5 0h-5V6m-8 13 6-6m-5 0h5v5" />
+              </svg>
+            </button>
+          </div>
+          <figcaption id="installation-highlight-caption">작품 하이라이트</figcaption>
+        </figure>
       </div>
     </section>
     <section class="tuk-screen tuk-closing-screen" id="next-project">
@@ -80,6 +98,6 @@
     </section>
   </main>
   <script src="scroll-progress.js" defer></script><script src="local-refraction.js?v=13-small-media-refraction" defer></script><script src="tuk-scroll.js" defer></script><script src="section-scroll.js?v=fullscreen" defer></script><script src="script.js" defer></script>
-  <script src="tuk-fullscreen.js?v=2" defer></script>
+  <script src="tuk-fullscreen.js?v=3" defer></script>
 </body>
 </html>

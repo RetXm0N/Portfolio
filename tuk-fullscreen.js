@@ -1,15 +1,34 @@
 (() => {
   for (const player of document.querySelectorAll('.tuk-installation-player')) {
     const video = player.querySelector('video');
+    const title = player.nextElementSibling.textContent;
+    const videoToggle = player.querySelector('.tuk-video-toggle');
+    const updateVideoToggle = () => {
+      const action = video.paused || video.ended ? '재생' : '일시정지';
+      videoToggle.setAttribute('aria-label', `${title} ${action}`);
+    };
+
+    for (const event of ['play', 'pause', 'ended']) {
+      video.addEventListener(event, updateVideoToggle);
+    }
+    videoToggle.addEventListener('click', () => {
+      if (video.paused || video.ended) {
+        video.play().catch(updateVideoToggle);
+      } else {
+        video.pause();
+      }
+    });
+    updateVideoToggle();
+    videoToggle.hidden = false;
+
     if (!document.fullscreenEnabled && typeof video.webkitEnterFullscreen === 'function') continue;
 
-    const button = player.querySelector('button');
-    const title = video.getAttribute('aria-label');
+    const button = player.querySelector('.tuk-fullscreen-toggle');
     const isExpanded = () => player.classList.contains('is-expanded');
     const updateButton = () => {
       const fullscreen = document.fullscreenElement === player || isExpanded();
-      button.textContent = fullscreen ? '전체화면 닫기' : '전체화면';
-      button.setAttribute('aria-label', `${title} ${button.textContent}`);
+      const action = fullscreen ? '전체화면 닫기' : '전체화면';
+      button.setAttribute('aria-label', `${title} ${action}`);
     };
     const setExpanded = expanded => {
       player.classList.toggle('is-expanded', expanded);
