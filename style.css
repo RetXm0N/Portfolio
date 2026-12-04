@@ -150,6 +150,32 @@ body.tuk-project-page .project-header { padding-inline: var(--tuk-gutter); backg
 @keyframes project-transition-shade { to { opacity: 1; } }
 @keyframes tuk-title-reveal { from { opacity: 0; clip-path: inset(0 100% 0 0); transform: translateX(-20px); } to { opacity: 1; clip-path: inset(0); transform: translateX(0); } }
 .tuk-project-page .tuk-screen { height: 100vh; height: 100svh; overflow: hidden; }
+.tuk-project-page .tuk-photo-screen {
+  --photo-inset: clamp(16px, 4vmin, 64px);
+  --photo-gap: clamp(12px, 2vw, 32px);
+  --photo-height: calc(100svh - 2 * var(--photo-inset));
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  padding: var(--photo-inset);
+  background: var(--bg);
+}
+.tuk-photo-screen > img { width: 100%; height: 100%; object-fit: contain; }
+.tuk-photo-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--photo-gap);
+  width: min(100%, calc(var(--photo-height) * 8 / 3 + var(--photo-gap)));
+}
+.tuk-photo-pair img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+
+@media (max-width: 620px) {
+  .tuk-photo-pair {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(100%, calc((var(--photo-height) - var(--photo-gap)) * 2 / 3));
+  }
+}
+
 .tuk-project-page .tuk-overview-screen { display: grid; align-items: center; width: 100%; padding: clamp(48px, 7vh, 80px) var(--tuk-gutter); }
 .tuk-project-page .tuk-overview-screen .project-overview { position: relative; display: block; width: 100%; max-width: none; }
 .tuk-project-page .tuk-overview-screen .project-overview__copy { position: relative; width: calc(100% - clamp(250px, 22vw, 320px)); }
