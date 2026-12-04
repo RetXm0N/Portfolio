@@ -14,6 +14,7 @@
     if (
       event.defaultPrevented || event.ctrlKey || event.shiftKey ||
       Math.abs(event.deltaY) <= Math.abs(event.deltaX) ||
+      document.fullscreenElement || document.documentElement.classList.contains('tuk-player-expanded') ||
       document.body.classList.contains('nav-open') ||
       document.body.classList.contains('project-transitioning')
     ) return;

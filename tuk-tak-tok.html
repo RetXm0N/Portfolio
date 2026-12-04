@@ -58,13 +58,19 @@
     <section class="tuk-screen tuk-photo-screen" id="visual-space">
       <img src="Source/tuk-interaction-09.jpg" width="2560" height="1440" alt="네온 색 투사 영상이 전시장 벽과 바닥을 채우고 오른쪽에 관객이 서 있는 모습" loading="lazy" decoding="async" />
     </section>
-    <section class="project-section shell tuk-screen tuk-media-screen tuk-installation-screen" id="installation">
-      <div class="section-heading" data-reveal><p class="eyebrow">Installation</p><h2>관객과 작품이<br />만나는 순간</h2><p>전시장에 투사된 가상 공간과 관객의 움직임이 하나의 장면을 구성합니다.</p></div>
-      <div class="media-stack">
-        <figure class="media-frame" data-reveal><video controls muted loop playsinline preload="metadata"><source src="Video/Highlight.mp4" type="video/mp4" /></video><figcaption>전시 하이라이트</figcaption></figure>
-        <div class="media-grid">
-          <figure class="media-frame" data-reveal><img src="Source/7.webp" alt="TUK, TAK, TOK 설치 전경" loading="lazy" /></figure><figure class="media-frame" data-reveal><img src="Source/8.webp" alt="TUK, TAK, TOK 관객 인터랙션" loading="lazy" /></figure>
-          <figure class="media-frame" data-reveal><img src="Source/interaction%20animation%20page-09.webp" alt="관객 인터랙션 장면 1" loading="lazy" /></figure><figure class="media-frame" data-reveal><img src="Source/interaction%20animation%20page-10.webp" alt="관객 인터랙션 장면 2" loading="lazy" /></figure>
+    <section class="tuk-screen tuk-photo-screen" id="installation" aria-label="툭탁톡 설치 영상">
+      <div class="tuk-installation-videos">
+        <div class="tuk-installation-player">
+          <video width="1920" height="1080" controls muted playsinline preload="none" poster="Video/tuk-installation-play-poster.webp" aria-label="설치 플레이 하이라이트">
+            <source src="Video/tuk-installation-play.mp4" type="video/mp4" />
+          </video>
+          <button type="button" hidden>전체화면</button>
+        </div>
+        <div class="tuk-installation-player">
+          <video width="1920" height="1080" controls muted playsinline preload="none" poster="Video/tuk-highlight-poster.webp" aria-label="전시 하이라이트">
+            <source src="Video/Highlight.mp4?v=silent" type="video/mp4" />
+          </video>
+          <button type="button" hidden>전체화면</button>
         </div>
       </div>
     </section>
@@ -73,6 +79,7 @@
       <footer class="site-footer shell"><p>© 2026 Yun Won Hyeong</p><a href="#main">Back to top ↑</a></footer>
     </section>
   </main>
-  <script src="scroll-progress.js" defer></script><script src="local-refraction.js?v=13-small-media-refraction" defer></script><script src="tuk-scroll.js" defer></script><script src="section-scroll.js" defer></script><script src="script.js" defer></script>
+  <script src="scroll-progress.js" defer></script><script src="local-refraction.js?v=13-small-media-refraction" defer></script><script src="tuk-scroll.js" defer></script><script src="section-scroll.js?v=fullscreen" defer></script><script src="script.js" defer></script>
+  <script src="tuk-fullscreen.js?v=2" defer></script>
 </body>
 </html>

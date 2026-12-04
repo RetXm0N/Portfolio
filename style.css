@@ -195,18 +195,45 @@ body.tuk-project-page .project-header { padding-inline: var(--tuk-gutter); backg
 .tuk-project-page .tuk-skill-cell:nth-child(6) { background-position: 3.5294% 65.0901%; }
 .tuk-project-page .tuk-skill-cell:nth-child(7) { background-position: 9.5900% 65.0901%; }
 .tuk-project-page .tuk-skill-cell:nth-child(8) { background-position: 12.5490% 74.4369%; }
-.tuk-project-page .tuk-media-screen { padding-block: clamp(36px, 5vh, 56px); }
-.tuk-project-page .tuk-media-screen > .shell,
-.tuk-project-page .tuk-installation-screen { display: grid; grid-template-columns: minmax(240px, 0.42fr) minmax(0, 1.58fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
-.tuk-project-page .tuk-media-screen > .shell { height: 100%; }
-.tuk-project-page .tuk-media-screen .section-heading { display: grid; grid-template-columns: 1fr; gap: 18px; margin: 0; }
-.tuk-project-page .tuk-media-screen .section-heading h2 { font-size: clamp(2rem, 4vw, 4.1rem); }
-.tuk-project-page .tuk-media-screen .media-stack { grid-template-rows: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 14px; min-height: 0; height: min(80vh, 600px); margin: 0; }
-.tuk-project-page .tuk-media-screen .media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; min-height: 0; }
-.tuk-project-page .tuk-media-screen .media-frame { position: relative; min-height: 0; }
-.tuk-project-page .tuk-media-screen .media-frame img,
-.tuk-project-page .tuk-media-screen .media-frame video { width: 100%; height: 100%; object-fit: cover; }
-.tuk-project-page .tuk-media-screen .media-frame figcaption { position: absolute; right: 0; bottom: 0; left: 0; background: linear-gradient(transparent, rgba(0, 0, 0, 0.78)); }
+.tuk-installation-videos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--photo-gap);
+  width: min(100%, calc(var(--photo-height) * 32 / 9 + var(--photo-gap)));
+}
+.tuk-installation-videos video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #000;
+}
+.tuk-installation-player { position: relative; background: #000; }
+.tuk-player-expanded { overflow: hidden; }
+.tuk-player-expanded .project-main { z-index: 2147483647; }
+.tuk-installation-player.is-expanded { position: fixed; inset: 0; z-index: 1; }
+.tuk-installation-player:is(:fullscreen, .is-expanded) video { width: 100%; height: 100%; }
+.tuk-installation-player video[controlslist~="nofullscreen"]::-webkit-media-controls-fullscreen-button { display: none; }
+.tuk-installation-player button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.75);
+  color: white;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+@media (max-width: 620px) {
+  .tuk-installation-videos {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(100%, calc((var(--photo-height) - var(--photo-gap)) * 8 / 9));
+  }
+}
 .tuk-project-page .tuk-closing-screen { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
 .tuk-project-page .tuk-closing-screen .project-pagination { height: 100%; }
 .tuk-project-page .tuk-closing-screen .project-pagination a { height: 100%; }
@@ -273,11 +300,6 @@ body.tuk-project-page .project-header { padding-inline: var(--tuk-gutter); backg
   .project-pagination { grid-template-columns: 1fr; }
   .project-pagination a + a { border-left: 0; border-top: 1px solid var(--line); }
   .tuk-project-page .tuk-screen { overflow-y: auto; }
-  .tuk-project-page .tuk-media-screen > .shell,
-  .tuk-project-page .tuk-installation-screen { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 20px; }
-  .tuk-project-page .tuk-media-screen .section-heading { gap: 10px; }
-  .tuk-project-page .tuk-media-screen .section-heading h2 { font-size: clamp(1.75rem, 8vw, 2.8rem); }
-  .tuk-project-page .tuk-media-screen .media-stack { height: 100%; }
   .tuk-project-page .tuk-overview-screen .project-overview__copy { width: 100%; }
   .tuk-project-page .tuk-overview-skills { position: relative; top: auto; right: auto; left: auto !important; width: min(100%, 240px); margin-top: 28px; transform: none; }
   .tuk-project-page .tuk-overview-screen .tuk-overview-lines span { display: inline; white-space: normal; }
