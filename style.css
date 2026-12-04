@@ -161,6 +161,8 @@ body.tuk-project-page .project-header { padding-inline: var(--tuk-gutter); backg
   background: var(--bg);
 }
 .tuk-photo-screen > img { width: 100%; height: 100%; object-fit: contain; }
+.tuk-project-page .tuk-spaces-screen { padding: 0; }
+.tuk-spaces-screen video { width: 100%; height: 100%; object-fit: contain; }
 .tuk-photo-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
