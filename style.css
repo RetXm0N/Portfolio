@@ -166,7 +166,7 @@ body.tuk-project-page .project-header { padding-inline: var(--tuk-gutter); backg
 .tuk-photo-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--photo-gap);
+  gap: var(--photo-gap) calc(var(--photo-gap) / 2);
   width: min(100%, calc(var(--photo-height) * 8 / 3 + var(--photo-gap)));
 }
 .tuk-photo-pair img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
