@@ -1,5 +1,5 @@
 (() => {
-  const sections = [...document.querySelectorAll('.home-page #main > section')];
+  const sections = [...document.querySelectorAll('.section-scroll #main > section')];
   if (sections.length < 2) return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -38,6 +38,15 @@
     const current = bounds[currentIndex];
     const next = bounds[currentIndex + direction];
     if (!current || !next) return;
+
+    const currentSection = sections[currentIndex];
+    if (currentSection.contains(event.target) && getComputedStyle(currentSection).overflowY === 'auto') {
+      const maxInnerScroll = currentSection.scrollHeight - currentSection.clientHeight;
+      const innerScrollRemaining = direction > 0
+        ? maxInnerScroll - currentSection.scrollTop
+        : currentSection.scrollTop;
+      if (innerScrollRemaining > edgeTolerance) return;
+    }
 
     // Let longer sections scroll naturally until their content has passed through the viewport.
     if (direction > 0 && current.bottom > viewportHeight + edgeTolerance) return;

@@ -2,12 +2,10 @@
   const secondScreen = document.getElementById('overview');
   if (!secondScreen) return;
 
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const overview = secondScreen.querySelector('.project-overview');
   const thirdDescriptionLine = secondScreen.querySelector('.tuk-overview-lines span:nth-child(3)');
   const skills = secondScreen.querySelector('.tuk-overview-skills');
   const backdrop = document.querySelector('.tuk-fixed-backdrop');
-  let moving = false;
 
   const positionSkills = () => {
     if (!overview || !thirdDescriptionLine || !skills) return;
@@ -49,24 +47,4 @@
   window.addEventListener('resize', updateBackdrop, { passive: true });
   window.addEventListener('scroll', updateBackdrop, { passive: true });
   document.fonts?.ready.then(positionSkills);
-
-  window.addEventListener('wheel', event => {
-    const secondScreenTop = secondScreen.offsetTop;
-    const isOnFirstScreen = window.scrollY < secondScreenTop - 2;
-
-    if (event.deltaY <= 0 || !isOnFirstScreen) return;
-
-    event.preventDefault();
-    if (moving) return;
-
-    moving = true;
-    window.scrollTo({
-      top: secondScreenTop,
-      behavior: reducedMotion.matches ? 'auto' : 'smooth'
-    });
-
-    window.setTimeout(() => {
-      moving = false;
-    }, reducedMotion.matches ? 50 : 900);
-  }, { passive: false });
 })();
