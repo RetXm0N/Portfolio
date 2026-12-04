@@ -140,7 +140,7 @@ body.project-screen-page .project-header { padding-inline: var(--project-gutter)
 .project-screen-page .project-main { position: relative; z-index: 1; padding-top: 0; }
 .project-fixed-backdrop { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: var(--project-backdrop-opacity, 1); filter: blur(var(--project-backdrop-blur, 0px)); transform: scale(1.015); transform-origin: center; will-change: filter, opacity; }
 .tuk-fixed-backdrop { background: linear-gradient(90deg, rgba(3, 5, 9, 0.62), rgba(3, 5, 9, 0.18)), linear-gradient(rgba(3, 5, 9, 0.2), rgba(3, 5, 9, 0.34)), url("Source/3.webp") center / cover no-repeat; }
-.tarot-fixed-backdrop { background: url("Video/tarot-magician-poster.webp") center / cover no-repeat; }
+.tarot-fixed-backdrop { background: url("Video/tarot-magician-still.webp") center / cover no-repeat; }
 .tarot-fixed-backdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(3, 5, 9, 0.62), rgba(3, 5, 9, 0.18)), linear-gradient(rgba(3, 5, 9, 0.2), rgba(3, 5, 9, 0.34)); }
 .tarot-fixed-backdrop video { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 220ms ease; }
 .tarot-fixed-backdrop.is-playing video { opacity: 1; }

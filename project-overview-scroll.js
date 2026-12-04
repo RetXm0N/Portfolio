@@ -55,6 +55,7 @@
     } else {
       motion.pause();
       backdrop.classList.remove('is-playing');
+      if (motion.currentTime > 0) motion.currentTime = 0;
     }
   };
 
