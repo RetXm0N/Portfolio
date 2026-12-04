@@ -1,11 +1,9 @@
 (() => {
-  const card = document.querySelector('.project-card[href="tuk-tak-tok.html"]');
-  if (!card) return;
-
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let transitioning = false;
 
-  card.addEventListener('click', event => {
+  const openProject = event => {
+    const card = event.currentTarget;
     if (
       transitioning ||
       event.defaultPrevented ||
@@ -42,11 +40,25 @@
     });
     image.removeAttribute('loading');
     overlay.append(image);
+    if (card.dataset.transitionImage) {
+      const targetImage = new Image();
+      targetImage.className = 'project-transition-overlay__target';
+      targetImage.alt = '';
+      targetImage.src = card.dataset.transitionImage;
+      overlay.append(targetImage);
+      targetImage.decode().then(() => {
+        targetImage.animate([{ opacity: 0 }, { opacity: 1 }], {
+          duration: 460,
+          delay: 90,
+          fill: 'forwards'
+        });
+      }).catch(() => {});
+    }
     document.body.append(overlay);
     document.body.classList.add('project-transitioning');
 
     try {
-      sessionStorage.setItem('portfolio:tuk-entry', '1');
+      sessionStorage.setItem(`portfolio:${card.dataset.projectTransition}-entry`, '1');
     } catch (error) {}
 
     const animation = overlay.animate([
@@ -73,5 +85,16 @@
     animation.finished
       .catch(() => {})
       .finally(() => window.location.assign(destination));
+  };
+
+  document.querySelectorAll('.project-card[data-project-transition]').forEach(card => {
+    card.addEventListener('click', openProject);
+  });
+
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    transitioning = false;
+    document.body.classList.remove('project-transitioning');
+    document.querySelector('.project-transition-overlay')?.remove();
   });
 })();

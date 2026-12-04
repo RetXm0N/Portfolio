@@ -3,41 +3,41 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="TUK, TAK, TOK — 관객의 움직임과 가상 공간을 연결한 몰입형 인터랙티브 설치" /><meta name="theme-color" content="#07090c" />
-  <title>TUK, TAK, TOK — Yun Won Hyeong</title><link rel="stylesheet" href="style.css?v=photo-pair-2" /><script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('portfolio:tuk-entry')==='1'){document.documentElement.classList.add('tuk-transition-entry');sessionStorage.removeItem('portfolio:tuk-entry');}}catch(error){}</script>
+  <title>TUK, TAK, TOK — Yun Won Hyeong</title><link rel="stylesheet" href="style.css?v=project-screens" /><script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('portfolio:tuk-entry')==='1'){document.documentElement.classList.add('project-transition-entry');sessionStorage.removeItem('portfolio:tuk-entry');}}catch(error){}</script>
 </head>
-<body class="tuk-project-page">
+<body class="project-screen-page tuk-project-page">
   <a class="skip-link" href="#main">본문으로 이동</a>
-  <div class="tuk-fixed-backdrop" aria-hidden="true"></div>
+  <div class="project-fixed-backdrop tuk-fixed-backdrop" aria-hidden="true"></div>
   <header class="site-header is-scrolled project-header">
     <a class="brand project-home-link" href="index.html" aria-label="포트폴리오 홈">Home</a>
   </header>
   <main class="project-main" id="main">
-    <section class="project-hero project-hero--tuk">
+    <section class="project-hero project-screen-hero">
       <h1>TUK, TAK, TOK</h1>
     </section>
-    <section class="project-section tuk-screen tuk-overview-screen" id="overview">
+    <section class="project-section tuk-screen project-overview-screen" id="overview">
       <div class="project-overview">
         <div class="project-overview__copy" data-reveal>
-          <p class="tuk-overview-kicker">
+          <p class="project-overview-kicker">
             <span>Immersive Art Project</span>
             <span>Interactive Media Art Project</span>
           </p>
-          <p class="tuk-overview-lines">
+          <p class="project-overview-lines">
             <span>이 프로젝트는 관객의 행위와 가상공간의 변화를 연결하는 몰입형 인터랙티브 설치 작업이다. Unreal Engine과 Touch Designer를 OSC와 OWL로 연동하고</span>
             <span>Azure Kinect의 Depth 센서를 활용하여, 관객의 움직임이 가상의 공간에 비추도록 하여 관객의 움직임이 오브제와 충돌하면 가상 공간이 변화하는 구조를 구현하였다.</span>
-            <span>모델링은 Blender, Substance Painter를 활용하여 제작하였고, Unreal Engine 환경에 통합했다. 오브제의 충돌 사운드와 공간 배경음은 Cakewalk Sonar를 활용하여 제작하였다.</span>
+            <span data-skills-anchor>모델링은 Blender, Substance Painter를 활용하여 제작하였고, Unreal Engine 환경에 통합했다. 오브제의 충돌 사운드와 공간 배경음은 Cakewalk Sonar를 활용하여 제작하였다.</span>
             <span>작품 설치는 빔 프로젝터 5대와 Mad Mapper를 사용하여 엣지 블렌딩 기술을 활용해 전시장의 벽면을 모두 채우는 방식으로 진행하였다.</span>
           </p>
         </div>
-        <div class="tuk-overview-skills" role="img" aria-label="Unreal Engine, Blender, OWL, TouchDesigner, Substance 3D Painter, Photoshop, Illustrator, MadMapper">
-          <span class="tuk-skill-cell" aria-hidden="true"></span>
-          <span class="tuk-skill-cell" aria-hidden="true"></span>
-          <span class="tuk-skill-cell" aria-hidden="true"></span>
-          <span class="tuk-skill-cell" aria-hidden="true"></span>
-          <span class="tuk-skill-cell" aria-hidden="true"></span>
-          <span class="tuk-skill-cell" aria-hidden="true"></span>
-          <span class="tuk-skill-cell" aria-hidden="true"></span>
-          <span class="tuk-skill-cell" aria-hidden="true"></span>
+        <div class="project-overview-skills" role="img" aria-label="Unreal Engine, Blender, OWL, TouchDesigner, Substance 3D Painter, Photoshop, Illustrator, MadMapper">
+          <span class="project-skill-cell skill-unreal" aria-hidden="true"></span>
+          <span class="project-skill-cell skill-blender" aria-hidden="true"></span>
+          <span class="project-skill-cell skill-owl" aria-hidden="true"></span>
+          <span class="project-skill-cell skill-touchdesigner" aria-hidden="true"></span>
+          <span class="project-skill-cell skill-substance" aria-hidden="true"></span>
+          <span class="project-skill-cell skill-photoshop" aria-hidden="true"></span>
+          <span class="project-skill-cell skill-illustrator" aria-hidden="true"></span>
+          <span class="project-skill-cell skill-madmapper" aria-hidden="true"></span>
         </div>
       </div>
     </section>
@@ -97,7 +97,7 @@
       <footer class="site-footer shell"><p>© 2026 Yun Won Hyeong</p><a href="#main">Back to top ↑</a></footer>
     </section>
   </main>
-  <script src="scroll-progress.js" defer></script><script src="local-refraction.js?v=13-small-media-refraction" defer></script><script src="tuk-scroll.js" defer></script><script src="section-scroll.js?v=fullscreen" defer></script><script src="script.js" defer></script>
+  <script src="scroll-progress.js" defer></script><script src="local-refraction.js?v=13-small-media-refraction" defer></script><script src="project-overview-scroll.js" defer></script><script src="section-scroll.js?v=fullscreen" defer></script><script src="script.js" defer></script>
   <script src="tuk-fullscreen.js?v=3" defer></script>
 </body>
 </html>

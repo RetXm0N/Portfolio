@@ -135,21 +135,27 @@ button, input, textarea, select { font: inherit; }
 .project-hero__topline { display: flex; justify-content: space-between; gap: 24px; margin-bottom: 72px; color: var(--muted); font-size: 0.76rem; }
 .project-hero h1 { max-width: 1050px; font-size: clamp(3.7rem, 11vw, 9.4rem); }
 .project-hero__lead { max-width: 760px; margin: 44px 0 0 auto; font-size: clamp(1.15rem, 2.2vw, 1.55rem); }
-.tuk-project-page { --tuk-gutter: clamp(32px, 4vw, 72px); position: relative; background: var(--bg); }
-body.tuk-project-page .project-header { padding-inline: var(--tuk-gutter); background: transparent; border-color: transparent; backdrop-filter: none; }
-.tuk-project-page .project-main { position: relative; z-index: 1; padding-top: 0; }
-.tuk-fixed-backdrop { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: var(--tuk-backdrop-opacity, 1); background: linear-gradient(90deg, rgba(3, 5, 9, 0.62), rgba(3, 5, 9, 0.18)), linear-gradient(rgba(3, 5, 9, 0.2), rgba(3, 5, 9, 0.34)), url("Source/3.webp") center / cover no-repeat; filter: blur(var(--tuk-backdrop-blur, 0px)); transform: scale(1.015); transform-origin: center; will-change: filter, opacity; }
-.project-hero--tuk { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; width: 100%; padding: clamp(64px, 9vh, 104px) var(--tuk-gutter); padding-top: calc(var(--header-height) + clamp(64px, 9vh, 104px)); margin: 0; }
-.project-hero--tuk::before { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(90deg, rgba(3, 5, 9, 0.12), transparent 52%), linear-gradient(transparent, rgba(3, 5, 9, 0.1)); }
-.project-hero--tuk h1 { position: relative; z-index: 1; max-width: none; color: var(--about-text); font-family: var(--about-font); font-size: clamp(2.1rem, 4.5vw, 4.7rem); font-weight: 650; line-height: 0.92; white-space: nowrap; }
-.tuk-transition-entry .project-hero--tuk h1 { animation: tuk-title-reveal 900ms 180ms cubic-bezier(.22, 1, .36, 1) both; }
+.project-screen-page { --project-gutter: clamp(32px, 4vw, 72px); position: relative; background: var(--bg); }
+body.project-screen-page .project-header { padding-inline: var(--project-gutter); background: transparent; border-color: transparent; backdrop-filter: none; }
+.project-screen-page .project-main { position: relative; z-index: 1; padding-top: 0; }
+.project-fixed-backdrop { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: var(--project-backdrop-opacity, 1); filter: blur(var(--project-backdrop-blur, 0px)); transform: scale(1.015); transform-origin: center; will-change: filter, opacity; }
+.tuk-fixed-backdrop { background: linear-gradient(90deg, rgba(3, 5, 9, 0.62), rgba(3, 5, 9, 0.18)), linear-gradient(rgba(3, 5, 9, 0.2), rgba(3, 5, 9, 0.34)), url("Source/3.webp") center / cover no-repeat; }
+.tarot-fixed-backdrop { background: url("Video/tarot-magician-poster.webp") center / cover no-repeat; }
+.tarot-fixed-backdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(3, 5, 9, 0.62), rgba(3, 5, 9, 0.18)), linear-gradient(rgba(3, 5, 9, 0.2), rgba(3, 5, 9, 0.34)); }
+.tarot-fixed-backdrop video { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 220ms ease; }
+.tarot-fixed-backdrop.is-playing video { opacity: 1; }
+.project-screen-hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; width: 100%; padding: clamp(64px, 9vh, 104px) var(--project-gutter); padding-top: calc(var(--header-height) + clamp(64px, 9vh, 104px)); margin: 0; }
+.project-screen-hero::before { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(90deg, rgba(3, 5, 9, 0.12), transparent 52%), linear-gradient(transparent, rgba(3, 5, 9, 0.1)); }
+.project-screen-hero h1 { position: relative; z-index: 1; max-width: none; color: var(--about-text); font-family: var(--about-font); font-size: clamp(2.1rem, 4.5vw, 4.7rem); font-weight: 650; line-height: 0.92; white-space: nowrap; }
+.project-transition-entry .project-screen-hero h1 { animation: project-title-reveal 900ms 180ms cubic-bezier(.22, 1, .36, 1) both; }
 .project-transition-overlay { position: fixed; z-index: 2147483647; overflow: hidden; pointer-events: none; background: #030509; will-change: top, left, width, height, border-radius; }
 .project-transition-overlay img { width: 100%; height: 100%; object-fit: cover; }
+.project-transition-overlay__target { position: absolute; inset: 0; opacity: 0; }
 .project-transition-overlay::after { content: ""; position: absolute; inset: 0; opacity: 0; background: linear-gradient(90deg, rgba(3, 5, 9, 0.62), rgba(3, 5, 9, 0.18)), linear-gradient(rgba(3, 5, 9, 0.2), rgba(3, 5, 9, 0.34)); animation: project-transition-shade 900ms cubic-bezier(.22, 1, .36, 1) forwards; }
 .project-transitioning { overflow: hidden; }
 @keyframes project-transition-shade { to { opacity: 1; } }
-@keyframes tuk-title-reveal { from { opacity: 0; clip-path: inset(0 100% 0 0); transform: translateX(-20px); } to { opacity: 1; clip-path: inset(0); transform: translateX(0); } }
-.tuk-project-page .tuk-screen { height: 100vh; height: 100svh; overflow: hidden; }
+@keyframes project-title-reveal { from { opacity: 0; clip-path: inset(0 100% 0 0); transform: translateX(-20px); } to { opacity: 1; clip-path: inset(0); transform: translateX(0); } }
+.project-screen-page :is(.tuk-screen, .project-screen) { height: 100vh; height: 100svh; overflow: hidden; }
 .tuk-project-page .tuk-photo-screen {
   --photo-inset: clamp(16px, 4vmin, 64px);
   --photo-gap: clamp(12px, 2vw, 32px);
@@ -178,23 +184,23 @@ body.tuk-project-page .project-header { padding-inline: var(--tuk-gutter); backg
   }
 }
 
-.tuk-project-page .tuk-overview-screen { display: grid; align-items: center; width: 100%; padding: clamp(48px, 7vh, 80px) var(--tuk-gutter); }
-.tuk-project-page .tuk-overview-screen .project-overview { position: relative; display: block; width: 100%; max-width: none; }
-.tuk-project-page .tuk-overview-screen .project-overview__copy { position: relative; width: calc(100% - clamp(250px, 22vw, 320px)); }
-.tuk-project-page .tuk-overview-screen .tuk-overview-kicker { position: absolute; bottom: calc(100% + clamp(36px, 5vh, 54px)); left: 0; display: grid; gap: 2px; width: 100%; margin: 0; color: var(--about-text); font-family: var(--about-font); font-size: clamp(0.72rem, 1.05vw, 0.95rem); font-weight: 300; line-height: 1.35; }
-.tuk-project-page .tuk-overview-screen .tuk-overview-kicker span { display: block; }
-.tuk-project-page .tuk-overview-screen .tuk-overview-lines { margin: 0; color: var(--about-text); font-family: var(--about-font); font-size: clamp(0.7rem, 0.9vw, 1rem); font-weight: 300; line-height: 1.9; }
-.tuk-project-page .tuk-overview-screen .tuk-overview-lines span { display: block; white-space: nowrap; }
-.tuk-project-page .tuk-overview-skills { position: absolute; top: 50%; right: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.75%; width: min(220px, 8.6vw); transform: translate(-50%, -50%); }
-.tuk-project-page .tuk-skill-cell { display: block; width: 100%; aspect-ratio: 1; background-image: url("Source/1투명.webp"); background-repeat: no-repeat; background-size: 3840% 2468%; }
-.tuk-project-page .tuk-skill-cell:nth-child(1) { background-position: 9.5900% 69.7635%; }
-.tuk-project-page .tuk-skill-cell:nth-child(2) { background-position: 6.5241% 69.7635%; }
-.tuk-project-page .tuk-skill-cell:nth-child(3) { background-position: 12.5490% 69.7635%; }
-.tuk-project-page .tuk-skill-cell:nth-child(4) { background-position: 9.5900% 74.4369%; }
-.tuk-project-page .tuk-skill-cell:nth-child(5) { background-position: 3.5294% 69.7635%; }
-.tuk-project-page .tuk-skill-cell:nth-child(6) { background-position: 3.5294% 65.0901%; }
-.tuk-project-page .tuk-skill-cell:nth-child(7) { background-position: 9.5900% 65.0901%; }
-.tuk-project-page .tuk-skill-cell:nth-child(8) { background-position: 12.5490% 74.4369%; }
+.project-screen-page .project-overview-screen { display: grid; align-items: center; width: 100%; padding: clamp(48px, 7vh, 80px) var(--project-gutter); }
+.project-overview-screen .project-overview { position: relative; display: block; width: 100%; max-width: none; }
+.project-overview-screen .project-overview__copy { position: relative; width: calc(100% - clamp(250px, 22vw, 320px)); }
+.project-overview-screen .project-overview-kicker { position: absolute; bottom: calc(100% + clamp(36px, 5vh, 54px)); left: 0; display: grid; gap: 2px; width: 100%; margin: 0; color: var(--about-text); font-family: var(--about-font); font-size: clamp(0.72rem, 1.05vw, 0.95rem); font-weight: 300; line-height: 1.35; }
+.project-overview-kicker span { display: block; }
+.project-overview-screen .project-overview-lines { margin: 0; color: var(--about-text); font-family: var(--about-font); font-size: clamp(0.7rem, 0.9vw, 1rem); font-weight: 300; line-height: 1.9; }
+.project-overview-lines span { display: block; white-space: nowrap; }
+.project-overview-skills { position: absolute; top: 50%; right: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.75%; width: min(220px, 8.6vw); transform: translate(-50%, -50%); }
+.project-skill-cell { display: block; width: 100%; aspect-ratio: 1; background-image: url("Source/1투명.webp"); background-repeat: no-repeat; background-size: 3840% 2468%; }
+.skill-unreal { background-position: 9.5900% 69.7635%; }
+.skill-blender { background-position: 6.5241% 69.7635%; }
+.skill-owl { background-position: 12.5490% 69.7635%; }
+.skill-touchdesigner { background-position: 9.5900% 74.4369%; }
+.skill-substance { background-position: 3.5294% 69.7635%; }
+.skill-photoshop { background-position: 3.5294% 65.0901%; }
+.skill-illustrator { background-position: 9.5900% 65.0901%; }
+.skill-madmapper { background-position: 12.5490% 74.4369%; }
 .tuk-installation-videos {
   --caption-space: calc(1.2rem + 10px);
   display: grid;
@@ -262,6 +268,26 @@ body.tuk-project-page .project-header { padding-inline: var(--tuk-gutter); backg
 .tuk-project-page .tuk-closing-screen { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
 .tuk-project-page .tuk-closing-screen .project-pagination { height: 100%; }
 .tuk-project-page .tuk-closing-screen .project-pagination a { height: 100%; }
+.tarot-gallery-screen {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  padding: clamp(32px, 6vmin, 72px) var(--project-gutter);
+  background: var(--bg);
+}
+.tarot-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: clamp(12px, 2vmin, 24px);
+  width: min(100%, 1180px);
+  height: 100%;
+}
+.tarot-gallery img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.tarot-film { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 10px; width: min(100%, 1180px); height: 100%; margin: 0; }
+.tarot-film video { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.tarot-film figcaption { color: var(--about-text); font: 0.85rem var(--about-font); text-align: center; }
+.tarot-project-page .project-closing-screen { display: grid; grid-template-rows: minmax(0, 1fr) auto; background: var(--bg); }
 .project-cover { width: var(--shell); margin: 0 auto; border-radius: var(--radius); overflow: hidden; background: #020305; }
 .project-cover img, .project-cover video { display: block; width: 100%; height: auto; }
 .project-section { padding-block: clamp(88px, 11vw, 150px); }
@@ -324,11 +350,11 @@ body.tuk-project-page .project-header { padding-inline: var(--tuk-gutter); backg
   .media-grid { grid-template-columns: 1fr; }
   .project-pagination { grid-template-columns: 1fr; }
   .project-pagination a + a { border-left: 0; border-top: 1px solid var(--line); }
-  .tuk-project-page .tuk-screen { overflow-y: auto; }
-  .tuk-project-page .tuk-overview-screen .project-overview__copy { width: 100%; }
-  .tuk-project-page .tuk-overview-skills { position: relative; top: auto; right: auto; left: auto !important; width: min(100%, 240px); margin-top: 28px; transform: none; }
-  .tuk-project-page .tuk-overview-screen .tuk-overview-lines span { display: inline; white-space: normal; }
-  .tuk-project-page .tuk-overview-screen .tuk-overview-lines span::after { content: " "; }
+  .project-screen-page :is(.tuk-screen, .project-screen) { overflow-y: auto; }
+  .project-overview-screen .project-overview__copy { width: 100%; }
+  .project-overview-skills { position: relative; top: auto; right: auto; left: auto !important; width: min(100%, 240px); margin-top: 28px; transform: none; }
+  .project-overview-lines span { display: inline; white-space: normal; }
+  .project-overview-lines span::after { content: " "; }
 }
 
 @media (max-width: 560px) {
@@ -354,5 +380,5 @@ body.tuk-project-page .project-header { padding-inline: var(--tuk-gutter); backg
   html { scroll-behavior: auto; }
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
   .js [data-reveal] { opacity: 1; transform: none; }
-  .tuk-transition-entry .project-hero--tuk h1 { animation: none; }
+  .project-transition-entry .project-screen-hero h1 { animation: none; }
 }
